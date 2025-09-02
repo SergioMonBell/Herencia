@@ -1,9 +1,44 @@
 class Colaborador:
     def __init__(self, codigo, nombre, apellido, salario):
-        self.codigo = codigo
-        self.nombre = nombre
-        self.apellido = apellido
-        self.salario = salario
+        self._codigo = codigo
+        self._nombre = nombre
+        self._apellido = apellido
+        self._salario = salario
+
+    @property
+    def codigo(self):
+        return self._codigo
+
+    @codigo.setter
+    def codigo(self, valor):
+        self._codigo = valor
+
+    @property
+    def nombre(self):
+        return self._nombre
+
+    @nombre.setter
+    def nombre(self, valor):
+        self._nombre = valor
+
+    @property
+    def apellido(self):
+        return self._apellido
+
+    @apellido.setter
+    def apellido(self, valor):
+        self._apellido = valor
+
+    @property
+    def salario(self):
+        return self._salario
+
+    @salario.setter
+    def salario(self, valor):
+        if valor < 0:
+            print("El salario no puede ser negativo.")
+        else:
+            self._salario = valor
 
     def imprimir_pantalla(self):
         print("=" * 26)
@@ -15,7 +50,7 @@ class Colaborador:
 
 class Rrhh(Colaborador):
     def aumentar_salario(self, cantidad):
-        self.salario += cantidad
+        self.salario = self.salario + cantidad
 
     def info_departamento(self):
         return "Recursos Humanos"
@@ -23,7 +58,15 @@ class Rrhh(Colaborador):
 
 class Pais:
     def __init__(self, pais):
-        self.pais = pais
+        self._pais = pais
+
+    @property
+    def pais(self):
+        return self._pais
+
+    @pais.setter
+    def pais(self, valor):
+        self._pais = valor
 
     def info_pais(self):
         return self.pais
@@ -39,7 +82,15 @@ class RrhhPeru(Rrhh, Pais):
         print(f"Trabajo en {self.info_departamento()}.")
         print(f"Vivo en {self.info_pais()}.")
 
+codigo = int(input("Ingrese el código: "))
+nombre = input("Ingrese el nombre: ")
+apellido = input("Ingrese el apellido: ")
+salario = float(input("Ingrese el salario: "))
+pais = input("Ingrese el país: ")
 
-# Ejemplo de uso
-juan = RrhhPeru(1, 'Juan', 'Salas', 10000, 'Perú')
-juan.imprimir_presentacion()
+colaborador = RrhhPeru(codigo, nombre, apellido, salario, pais)
+colaborador.imprimir_presentacion()
+
+aumento = float(input("Ingrese el monto de aumento: "))
+colaborador.aumentar_salario(aumento)
+colaborador.imprimir_pantalla()
