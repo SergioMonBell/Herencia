@@ -1,94 +1,103 @@
 class Vehiculo:
-    def __init__(self, marca, modelo, color, ruedas, cilindrada):
-        self._marca = marca
-        self._modelo = modelo
-        self._color = color
-        self._ruedas = ruedas
-        self._cilindrada = cilindrada
-        self._arranca = False
-        self._acelera = False
-        self._frena = False
+    def __init__(self):
+        self.__marca = input("Ingrese la marca: ")
+        self.__modelo = input("Ingrese el modelo: ")
+        self.__color = input("Ingrese el color: ")
+        self.__ruedas = int(input("Ingrese la cantidad de ruedas: "))
+        self.__cilindrada = int(input("Ingrese la cilindrada: "))
+        self.__arranca = False
+        self.__acelera = False
+        self.__frena = False
 
     # Getters
     def get_marca(self):
-        return self._marca
+        return self.__marca
 
     def get_modelo(self):
-        return self._modelo
+        return self.__modelo
 
     def get_color(self):
-        return self._color
+        return self.__color
 
     def get_ruedas(self):
-        return self._ruedas
+        return self.__ruedas
 
     def get_cilindrada(self):
-        return self._cilindrada
+        return self.__cilindrada
 
     def get_arranca(self):
-        return self._arranca
+        return self.__arranca
 
     def get_acelera(self):
-        return self._acelera
+        return self.__acelera
 
     def get_frena(self):
-        return self._frena
+        return self.__frena
 
     # Setters
-    def set_marca(self, marca):
-        self._marca = marca
+    def set_marca(self, valor):
+        self.__marca = valor
 
-    def set_modelo(self, modelo):
-        self._modelo = modelo
+    def set_modelo(self, valor):
+        self.__modelo = valor
 
-    def set_color(self, color):
-        self._color = color
+    def set_color(self, valor):
+        self.__color = valor
 
-    def set_ruedas(self, ruedas):
-        self._ruedas = ruedas
+    def set_ruedas(self, valor):
+        self.__ruedas = valor
 
-    def set_cilindrada(self, cilindrada):
-        self._cilindrada = cilindrada
+    def set_cilindrada(self, valor):
+        self.__cilindrada = valor
 
-    def arrancar(self, estado: bool):
-        self._arranca = estado
+    def set_arranca(self, valor):
+        self.__arranca = valor
 
-    def acelerar(self, estado: bool):
-        self._acelera = estado
+    def set_acelera(self, valor):
+        self.__acelera = valor
 
-    def frenar(self, estado: bool):
-        self._frena = estado
+    def set_frena(self, valor):
+        self.__frena = valor
 
-    def mostrar_info(self):
-        print(f"Marca: {self.get_marca()}")
-        print(f"Modelo: {self.get_modelo()}")
-        print(f"Color: {self.get_color()}")
-        print(f"Ruedas: {self.get_ruedas()}")
-        print(f"Cilindrada: {self.get_cilindrada()}")
-        print(f"Arranca: {self.get_arranca()}")
-        print(f"Acelera: {self.get_acelera()}")
-        print(f"Frena: {self.get_frena()}")
+    # Métodos de acción
+    def arrancar(self, estado):
+        self.__arranca = bool(estado)
+
+    def acelerar(self, estado):
+        self.__acelera = bool(estado)
+
+    def frenar(self, estado):
+        self.__frena = bool(estado)
+
+    # Mostrar información
+    def mostrar_informacion(self):
+        print(f"Marca: {self.__marca}")
+        print(f"Modelo: {self.__modelo}")
+        print(f"Color: {self.__color}")
+        print(f"Ruedas: {self.__ruedas}")
+        print(f"Cilindrada: {self.__cilindrada}")
+        print(f"Arranca: {self.__arranca}")
+        print(f"Acelera: {self.__acelera}")
+        print(f"Frena: {self.__frena}")
 
 
 class Bicicleta(Vehiculo):
-    pass
+    def __init__(self):
+        super().__init__()
 
 
 class Furgoneta(Vehiculo):
-    pass
+    def __init__(self):
+        super().__init__()
 
 
-marca = input("Ingrese la marca: ")
-modelo = input("Ingrese el modelo: ")
-color = input("Ingrese el color: ")
-ruedas = int(input("Ingrese el número de ruedas: "))
-cilindrada = int(input("Ingrese la cilindrada: "))
+# Ejemplo de uso
+if __name__ == "__main__":
+    print("=== Bicicleta ===")
+    bici = Bicicleta()
+    bici.mostrar_informacion()
 
-mi_bicicleta = Bicicleta(marca, modelo, color, ruedas, cilindrada)
-
-mi_bicicleta.arrancar(True)
-mi_bicicleta.acelerar(True)
-mi_bicicleta.frenar(False)
-
-mi_bicicleta.mostrar_info()
+    print("\n=== Furgoneta ===")
+    furgoneta = Furgoneta()
+    furgoneta.mostrar_informacion()
 
